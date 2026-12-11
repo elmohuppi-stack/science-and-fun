@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science &amp; Fun</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #0f2a3a 0%, #05060f 60%);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #e8ecff;
+    padding: 56px 24px 40px;
+  }
+  header { text-align: center; margin-bottom: 44px; }
+  h1 {
+    font-size: clamp(34px, 6vw, 60px); letter-spacing: 0.08em;
+    background: linear-gradient(90deg, #ffd84a, #00d1a8, #7ad7ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { margin-top: 10px; color: #aab3d9; font-size: 18px; }
+  .grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  .card {
+    display: flex; flex-direction: column;
+    text-decoration: none; color: inherit;
+    background: rgba(20, 24, 51, 0.75);
+    border: 1px solid #2a3060; border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  a.card:hover, a.card:focus-visible {
+    transform: translateY(-4px);
+    border-color: #00d1a8;
+    box-shadow: 0 0 28px rgba(0, 209, 168, 0.3);
+    outline: none;
+  }
+  .thumb {
+    height: 96px; display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+  }
+  .info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .info h2 { font-size: 17px; letter-spacing: 0.02em; }
+  .info p { color: #aab3d9; font-size: 13px; line-height: 1.45; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: #141833; border: 1px solid #3b4270; color: #c8cff0;
+  }
+  .card.soon { opacity: 0.45; cursor: default; }
+  .card.soon .thumb { background: #10132a; filter: grayscale(1); }
+  .tools {
+    max-width: 1200px; margin: 0 auto 28px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .search {
+    flex: 1; min-width: 200px;
+    background: rgba(20, 24, 51, 0.75); color: inherit;
+    border: 1px solid #2a3060; border-radius: 12px;
+    padding: 10px 14px; font: inherit; font-size: 15px;
+  }
+  .search::placeholder { color: #6a73a3; }
+  .search:focus, select:focus-visible, .chip:focus-visible, .seg button:focus-visible {
+    outline: none; border-color: #00d1a8; box-shadow: 0 0 0 2px rgba(0, 209, 168, 0.25);
+  }
+  select {
+    background: rgba(20, 24, 51, 0.75); color: inherit;
+    border: 1px solid #2a3060; border-radius: 12px;
+    padding: 10px 12px; font: inherit; font-size: 15px; cursor: pointer;
+  }
+  select option { background: #141833; }
+  .seg { display: flex; border: 1px solid #2a3060; border-radius: 12px; overflow: hidden; }
+  .seg button {
+    background: rgba(20, 24, 51, 0.75); color: #aab3d9; border: 0;
+    padding: 10px 14px; font: inherit; font-size: 15px; cursor: pointer;
+  }
+  .seg button + button { border-left: 1px solid #2a3060; }
+  .seg button[aria-pressed="true"] { background: #2a3060; color: #e8ecff; }
+  .chip {
+    font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    background: #141833; border: 1px solid #3b4270; color: #c8cff0;
+  }
+  .chip:hover { border-color: #00d1a8; }
+  .chip[aria-pressed="true"] { background: #00d1a8; border-color: #00d1a8; color: #05060f; }
+  .chip.clear { background: none; border-color: transparent; color: #00d1a8; }
+  .chip.clear[hidden] { display: none; }
+  .count { color: #6a73a3; font-size: 14px; margin-left: auto; }
+  .empty { max-width: 1100px; margin: 40px auto; text-align: center; color: #aab3d9; }
+  .empty[hidden] { display: none; }
+
+  /* Listenansicht */
+  .grid.list { grid-template-columns: 1fr; gap: 10px; }
+  .grid.list .card { flex-direction: row; border-radius: 14px; }
+  .grid.list a.card:hover, .grid.list a.card:focus-visible { transform: translateX(4px); }
+  .grid.list .thumb { height: auto; width: 84px; flex: none; font-size: 36px; }
+  .grid.list .info { padding: 12px 16px; gap: 4px; }
+  .grid.list .info h2 { font-size: 18px; }
+  .grid.list .info p { font-size: 14px; }
+  @media (max-width: 520px) {
+    .grid.list .thumb { width: 60px; font-size: 28px; }
+    .count { margin-left: 0; width: 100%; }
+  }
+  footer { text-align: center; margin-top: 48px; color: #5a628f; font-size: 14px; line-height: 1.8; }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { color: #00d1a8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SCIENCE &amp; FUN</h1>
+  <p>Wissenschaft zum Ausprobieren</p>
+</header>
+
+<section class="tools" aria-label="Anwendungen filtern und sortieren">
+  <div class="row">
+    <input class="search" id="search" type="search" placeholder="Suchen …" aria-label="Anwendung suchen" autocomplete="off">
+    <select id="sort" aria-label="Sortierung">
+      <option value="new">Neueste zuerst</option>
+      <option value="name">Name A–Z</option>
+      <option value="recent">Zuletzt geöffnet</option>
+      <option value="old">Älteste zuerst</option>
+    </select>
+    <div class="seg" role="group" aria-label="Ansicht">
+      <button id="viewGrid" type="button" title="Kachelansicht">▦ Kacheln</button>
+      <button id="viewList" type="button" title="Listenansicht">☰ Liste</button>
+    </div>
+  </div>
+  <div class="row" id="chips" role="group" aria-label="Nach Kategorie filtern"></div>
+</section>
+
+<main class="grid" id="grid"></main>
+<p class="empty" id="empty" hidden>Nichts passt zu deiner Auswahl.</p>
+
+<footer>
+  Wissenschaft in 3D · direkt im Browser<br>
+  Lieber spielen? <a href="https://games.elmarhepp.de/">Zur Spielesammlung</a><br>
+  <a href="https://elmarhepp.de/">elmarhepp.de</a> ·
+  <a href="https://elmarhepp.de/impressum">Impressum</a> ·
+  <a href="datenschutz.html">Datenschutz</a>
+</footer>
+
+<script>
+  // Neue Anwendung hinzufügen: Build in den Ordner "apps/" legen
+  // und hier einen Eintrag ergänzen.
+  const APPS = [
+    {
+      title: 'Sonnensystem',
+      file: 'apps/sonnensystem/index.html',
+      icon: '☀️',
+      color: 'linear-gradient(135deg, #0a0a1a, #4b2a7a 55%, #ff9900)',
+      description: 'Planeten, Monde, Zwergplaneten, 33.000 Asteroiden, Komet Halley und die Voyager-Sonden in 3D, an ihrer echten Position zu jedem Datum: Zeit vor- und zurückspulen, zwischen schönem und echtem Maßstab wechseln, suchen und zu jedem Körper fliegen.',
+      tags: ['Astronomie', '3D', 'Maus', 'Touch'],
+    },
+    {
+      title: 'Periodensystem',
+      file: 'apps/periodensystem/index.html',
+      icon: '⚛️',
+      color: 'linear-gradient(135deg, #0a0a1a, #0f4a96 55%, #00a888)',
+      description: 'Alle 118 Elemente in 3D: klassisch, in langer Form oder als Spirale, Eigenschaften wie Dichte oder Schmelzpunkt als Säulen und zu jedem Element Foto und Steckbrief.',
+      tags: ['Chemie', '3D', 'Maus', 'Touch'],
+    },
+  ];
+
+  // Die Reihenfolge in APPS ist die Reihenfolge, in der die Anwendungen dazugekommen sind
+  APPS.forEach((g, i) => { g.order = i; });
+
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignorieren */ } },
+  };
+  const grid = $('grid'), search = $('search'), sortSel = $('sort'), chips = $('chips');
+  let opened = {};
+  try { opened = JSON.parse(store.get('uebersicht-geoeffnet') || '{}') || {}; } catch (e) { opened = {}; }
+  const active = new Set();
+  let view = store.get('uebersicht-ansicht') === 'liste' ? 'liste' : 'kacheln';
+  sortSel.value = store.get('uebersicht-sortierung') || 'new';
+  if (!sortSel.value) sortSel.value = 'new';
+
+  // Karten einmal bauen, danach nur noch filtern und umsortieren
+  for (const g of APPS) {
+    const card = document.createElement(g.file ? 'a' : 'div');
+    card.className = 'card' + (g.file ? '' : ' soon');
+    if (g.file) {
+      card.href = g.file;
+      card.addEventListener('click', () => {
+        opened[g.file] = Date.now();
+        store.set('uebersicht-geoeffnet', JSON.stringify(opened));
+      });
+    }
+
+    const thumb = document.createElement('div');
+    thumb.className = 'thumb';
+    thumb.style.background = g.color || '#1a1f45';
+    thumb.textContent = g.icon || '🔬';
+
+    const info = document.createElement('div');
+    info.className = 'info';
+    const h2 = document.createElement('h2');
+    h2.textContent = g.title;
+    const p = document.createElement('p');
+    p.textContent = g.description || '';
+    const tags = document.createElement('div');
+    tags.className = 'tags';
+    for (const t of g.tags || []) {
+      const s = document.createElement('span');
+      s.className = 'tag';
+      s.textContent = t;
+      tags.appendChild(s);
+    }
+    info.append(h2, p, tags);
+    card.append(thumb, info);
+    g.el = card;
+    g.text = [g.title, g.description, ...(g.tags || [])].join(' ').toLowerCase();
+  }
+
+  // Filter-Chips aus allen Tags, häufigste zuerst
+  const tagCount = {};
+  for (const g of APPS) for (const t of g.tags || []) tagCount[t] = (tagCount[t] || 0) + 1;
+  const allTags = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a] || a.localeCompare(b, 'de'));
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.className = 'chip clear';
+  clearBtn.textContent = '✕ Filter zurücksetzen';
+  clearBtn.addEventListener('click', () => { active.clear(); search.value = ''; update(); });
+  for (const t of allTags) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = t;
+    b.dataset.tag = t;
+    b.addEventListener('click', () => { active.has(t) ? active.delete(t) : active.add(t); update(); });
+    chips.appendChild(b);
+  }
+  const count = document.createElement('span');
+  count.className = 'count';
+  chips.append(clearBtn, count);
+
+  const SORTS = {
+    new: (a, b) => b.order - a.order,
+    name: (a, b) => a.title.localeCompare(b.title, 'de'),
+    old: (a, b) => a.order - b.order,
+    recent: (a, b) => (opened[b.file] || 0) - (opened[a.file] || 0) || a.order - b.order,
+  };
+
+  function update() {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const shown = APPS
+      .filter(g => [...active].every(t => (g.tags || []).includes(t)))
+      .filter(g => words.every(w => g.text.includes(w)))
+      .sort(SORTS[sortSel.value] || SORTS.new);
+    grid.replaceChildren(...shown.map(g => g.el));
+    grid.classList.toggle('list', view === 'liste');
+    $('viewGrid').setAttribute('aria-pressed', view === 'kacheln');
+    $('viewList').setAttribute('aria-pressed', view === 'liste');
+    for (const b of chips.querySelectorAll('[data-tag]')) b.setAttribute('aria-pressed', active.has(b.dataset.tag));
+    clearBtn.hidden = !active.size && !words.length;
+    count.textContent = shown.length === APPS.length
+      ? `${APPS.length} Anwendungen`
+      : `${shown.length} von ${APPS.length} Anwendungen`;
+    $('empty').hidden = shown.length > 0;
+  }
+
+  search.addEventListener('input', update);
+  sortSel.addEventListener('change', () => { store.set('uebersicht-sortierung', sortSel.value); update(); });
+  for (const [id, v] of [['viewGrid', 'kacheln'], ['viewList', 'liste']]) {
+    $(id).addEventListener('click', () => { view = v; store.set('uebersicht-ansicht', v); update(); });
+  }
+  // "/" springt ins Suchfeld
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
+  });
+  update();
+</script>
+</body>
+</html>
