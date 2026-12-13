@@ -1,6 +1,6 @@
 # Science & Fun
 
-Wissenschaft zum Ausprobieren unter `science.elmarhepp.de`: interaktive 3D-Anwendungen zu Astronomie und Chemie, die direkt im Browser laufen. Jede Anwendung wird in einem eigenen Repo entwickelt, hier liegt nur der fertige Build. Das Repo selbst hat keinen Build-Schritt, und externe Dienste gibt es nicht.
+Wissenschaft zum Ausprobieren unter `science.elmarhepp.de`: interaktive Anwendungen zu Astronomie, Chemie, Physik und Informatik, die direkt im Browser laufen. Jede Anwendung wird in einem eigenen Repo entwickelt, hier liegt nur der fertige Build. Das Repo selbst hat keinen Build-Schritt, und externe Dienste gibt es nicht.
 
 Die Schwesterseite mit kleinen Browser-Spielen ist die Spielesammlung unter `games.elmarhepp.de` (Repo `games`).
 
