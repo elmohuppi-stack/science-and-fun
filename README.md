@@ -25,7 +25,8 @@ Die Übersichtsseite zeigt alle Anwendungen als Kacheln oder als Liste. Oben las
 │   ├── sonnensystem/             Sonnensystem (fertiger Vite-Build aus dem Repo sonnensystem, nicht hier bearbeiten)
 │   ├── periodensystem/           Periodensystem (fertiger Vite-Build aus dem Repo periodensystem, nicht hier bearbeiten)
 │   ├── lichtjahre/               Lichtjahre (fertiger Vite-Build aus dem Repo lichtjahre, nicht hier bearbeiten)
-│   └── space-and-time/           Raum & Zeit (fertiger Vite-Build aus dem Repo space-and-time, nicht hier bearbeiten)
+│   ├── space-and-time/           Raum & Zeit (fertiger Vite-Build aus dem Repo space-and-time, nicht hier bearbeiten)
+│   └── bau-einen-computer/       Logic Factory (fertiger Vite-Build aus dem Repo bau-einen-computer, nicht hier bearbeiten)
 ├── Dockerfile                    nginx-Container, kopiert nur die auszuliefernden Dateien
 ├── docker-compose.yml            Service science-web, Port 127.0.0.1:3161
 ├── deploy.sh                     Deploy auf den Server (git pull + docker compose)
@@ -84,6 +85,16 @@ cd ../space-and-time && npm run to-science   # prüft, baut und ersetzt apps/spa
 ```
 
 Danach hier committen (in der Nachricht den Commit von space-and-time nennen) und deployen.
+
+### Logic Factory
+
+Ein Lernspiel im Browser, in dem man Schritt für Schritt einen Computer baut: vom NAND-Gatter über Busse, Taktflanken und Flip-Flops bis zum 4-Bit-Addierer und zur ALU. Die Aufgaben sind Daten, jede gelöste Aufgabe wird zu einem Baustein in der Bibliothek. Der Fortschritt wird in IndexedDB auf dem Gerät gespeichert, nichts geht an einen Server. Angelehnt an *The Elements of Computing Systems* (Nand2Tetris). Entwickelt im Repo `bau-einen-computer` (React, TypeScript, Vite, Tests). In `apps/bau-einen-computer/` liegt nur das gebaute Ergebnis, mit relativen Pfaden und ohne Zugriff auf fremde Server. Aktualisieren:
+
+```bash
+cd ../bau-einen-computer && npm run to-science   # testet, baut und ersetzt apps/bau-einen-computer/ komplett
+```
+
+Danach hier committen (in der Nachricht den Commit von bau-einen-computer nennen) und deployen.
 
 ## Neue Anwendung hinzufügen
 
