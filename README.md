@@ -23,7 +23,9 @@ Die Übersichtsseite zeigt alle Anwendungen als Kacheln oder als Liste. Oben las
 ├── favicon.svg
 ├── apps/
 │   ├── sonnensystem/             Sonnensystem (fertiger Vite-Build aus dem Repo sonnensystem, nicht hier bearbeiten)
-│   └── periodensystem/           Periodensystem (fertiger Vite-Build aus dem Repo periodensystem, nicht hier bearbeiten)
+│   ├── periodensystem/           Periodensystem (fertiger Vite-Build aus dem Repo periodensystem, nicht hier bearbeiten)
+│   ├── lichtjahre/               Lichtjahre (fertiger Vite-Build aus dem Repo lichtjahre, nicht hier bearbeiten)
+│   └── space-and-time/           Raum & Zeit (fertiger Vite-Build aus dem Repo space-and-time, nicht hier bearbeiten)
 ├── Dockerfile                    nginx-Container, kopiert nur die auszuliefernden Dateien
 ├── docker-compose.yml            Service science-web, Port 127.0.0.1:3161
 ├── deploy.sh                     Deploy auf den Server (git pull + docker compose)
@@ -40,6 +42,8 @@ Die Anwendungen liegen bewusst zwei Ebenen tief: Ihre Links „Zurück zur Über
 |---|---|---|
 | Sonnensystem | `apps/sonnensystem/index.html` | Ziehen dreht die Ansicht, Mausrad oder zwei Finger zoomen. Planet, Mond, Zwergplanet, Komet oder Raumsonde anklicken, in der Liste wählen oder suchen („/“) fliegt hin und öffnet den Steckbrief, unter „Weiter draußen“ auch zu Heliosphäre und Oortscher Wolke; die Monde stehen in der Liste unter ihrem Planeten. Esc führt zurück zur Übersicht. Unten Datum (wählbar, „Jetzt“ springt zu heute), Play/Pause, rückwärts, Tempo von Echtzeit bis zehn Jahre pro Sekunde und „Echte Drehung“ für die ungebremste Eigendrehung. Links der Maßstab: Schön, Echte Abstände, Echte Größen. Im Steckbrief „Losschicken“ für einen Lichtstrahl in echter Lichtgeschwindigkeit; „Ereignisse“ listet kommende Finsternisse und Planetenbegegnungen, ein Klick springt hin. „Tour“ fliegt in zehn Stationen von der Sonne bis Pluto; der Lautsprecherknopf schaltet Hintergrundklang und echte Aufnahmen von Raumsonden ein. Unter dem Maßstab springen Knöpfe zu Planeten, Oortscher Wolke, Nachbarsternen, Milchstraße und Lokaler Gruppe; ein Klick auf einen Stern- oder Galaxiennamen fliegt hin, „Sonne · Sie sind hier“ zurück zu den Nachbarsternen, „Milchstraße · Sie sind hier“ zurück zur Milchstraße. Im Steckbrief zeigt „Du auf …“ nach Geburtstag und Gewicht das eigene Alter und Gewicht dort; „Größe vergleichen“ stellt zwei Körper maßstabsgetreu nebeneinander. Maus, Touch und Tastatur |
 | Periodensystem | `apps/periodensystem/index.html` | Ziehen dreht die Ansicht, Mausrad oder zwei Finger zoomen. Element anklicken, suchen („/“) oder mit den Pfeiltasten wandern öffnet den Steckbrief mit Foto; Esc schließt. Unten das Layout (Klassisch, Lange Form, Spirale), unter „Zeige“ eine Eigenschaft als Säulen und eine sortierbare Tabelle. `#Au` in der Adresse öffnet Gold. Maus, Touch und Tastatur |
+| Lichtjahre | `apps/lichtjahre/index.html` | Ziehen dreht den Blick, Antippen eines Sterns zeigt Entfernung und Alter seines Lichts. Der Regler „Himmel“ stellt von Großstadt bis dunklem Ort ein, „Sternbildlinien“ blendet die Figuren ein und aus, „Mein Standort“ nimmt den Himmel am eigenen Ort. Der Tab „Geschichte“ lässt Orion auseinanderfallen. Maus und Touch |
+| Raum & Zeit | `apps/space-and-time/index.html` | Auf der Startseite wählt man „Maßstab des Universums“ oder „150 Dekaden“. Mausrad zoomt zur Zeigerposition, Ziehen schiebt, zwei Finger zoomen, ← → springen um eine Dekade, die Leertaste startet die Tour. „Alle Größen als Liste“ springt zu einem Eintrag, in der Zeit-App schaltet „linear“ die Achse um. `?s=7.11` (Raum) und `?t=10.14` (Zeit) in der Adresse springen zu einer Position. „Quellen“ führt zur Seite mit Belegstufen und Quellen. Maus, Touch und Tastatur |
 
 ### Sonnensystem
 
@@ -60,6 +64,26 @@ cd ../periodensystem && npm run to-science   # prüft, baut und ersetzt apps/per
 ```
 
 Danach hier committen (in der Nachricht den Commit von periodensystem nennen) und deployen.
+
+### Lichtjahre
+
+Der echte Himmel von heute Abend an einem wählbaren oder dem eigenen Standort, mit Sternen nach scheinbarer Helligkeit, Sternbildlinien, den hellen Planeten und der Geschichte „Orion zerfällt“, die zeigt, wie weit die Sterne eines Sternbilds in Wirklichkeit auseinanderliegen. Zu jedem Stern stehen Entfernung und das Alter seines Lichts im Steckbrief. Entwickelt im Repo `lichtjahre` (TypeScript, Vite, Canvas, astronomy-engine). In `apps/lichtjahre/` liegt nur das gebaute Ergebnis, mit relativen Pfaden und ohne Zugriff auf fremde Server. Die Sterne (HYG-Datenbank v4.1, CC BY-SA 4.0) und die Sternbildlinien (Stellarium Skycultures, GPL-2.0) liegen als `data/stars.json` mit im Build, die Namensnennung steht in der Anwendung. Aktualisieren:
+
+```bash
+cd ../lichtjahre && npm run to-science   # baut und ersetzt apps/lichtjahre/ komplett
+```
+
+Danach hier committen (in der Nachricht den Commit von lichtjahre nennen) und deployen.
+
+### Raum & Zeit
+
+Zwei Anwendungen mit demselben Kern: „Maßstab des Universums“ zeigt 35 Dinge von der Planck-Länge bis zum beobachtbaren Universum auf einer logarithmischen Achse über 62 Zehnerpotenzen, „150 Dekaden“ 27 Ereignisse vom Urknall bis zum Verdampfen der letzten Schwarzen Löcher über 150 Zehnerpotenzen, mit der Temperatur des Universums als Hintergrundfarbe. Gespeichert wird nur der Logarithmus, deshalb braucht die Darstellung weder Tiefenpuffer noch Floating Origin. Jede Zahl trägt eine Belegstufe (gemessen, abgeleitet, modellhaft, extrapoliert, theoretisch, spekulativ), und die Seite „Quellen“ in der Anwendung nennt die Herkunft der Werte. Sie weist darauf hin, dass die Werte nicht fachlich begutachtet sind. Entwickelt im Repo `space-and-time` (TypeScript, Vite, SVG, Canvas, Tests). In `apps/space-and-time/` liegt nur das gebaute Ergebnis, mit relativen Pfaden und ohne Zugriff auf fremde Server. Aktualisieren:
+
+```bash
+cd ../space-and-time && npm run to-science   # prüft, baut und ersetzt apps/space-and-time/ komplett
+```
+
+Danach hier committen (in der Nachricht den Commit von space-and-time nennen) und deployen.
 
 ## Neue Anwendung hinzufügen
 
